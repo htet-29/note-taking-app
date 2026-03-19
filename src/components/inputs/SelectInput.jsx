@@ -11,7 +11,9 @@ const SelectInput = ({ label, name, value, onChange, options }) => {
         onChange={onChange}
       >
         {options.map((option) => (
-          <option value={option.value}>{option.label}</option>
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
         ))}
       </select>
     </div>
