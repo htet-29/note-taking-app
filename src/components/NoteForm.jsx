@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const NoteForm = () => {
+const NoteForm = ({ notes, setNotes }) => {
   const [formData, setFormData] = useState({
     title: "",
     priority: "Medium",
@@ -8,15 +8,32 @@ const NoteForm = () => {
     description: "",
   });
 
-  const handleFormData = (e) => {
+  const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!formData.title || !formData.description) return;
+
+    const newNote = { id: Date.now(), ...formData };
+
+    setNotes([newNote, ...notes]);
+
+    setFormData({
+      title: "",
+      category: "Work",
+      priority: "Medium",
+      description: "",
+    });
+  };
+
   return (
-    <form className="mb-6">
+    <form className="mb-6" onSubmit={handleSubmit}>
       <div className="mb-4">
         <label htmlFor="title" className="bold font-semibold">
           Title
@@ -26,7 +43,7 @@ const NoteForm = () => {
           type="text"
           className="w-full p-2 rounded-lg border"
           value={formData.title}
-          onChange={handleFormData}
+          onChange={handleChange}
         />
       </div>
       <div className="mb-4">
@@ -38,7 +55,7 @@ const NoteForm = () => {
           type="text"
           className="w-full p-2 rounded-lg border"
           value={formData.priority}
-          onChange={handleFormData}
+          onChange={handleChange}
         >
           <option value="High">🔴 High</option>
           <option value="Medium">🟠 Medium</option>
@@ -54,7 +71,7 @@ const NoteForm = () => {
           type="text"
           className="w-full p-2 rounded-lg border"
           value={formData.category}
-          onChange={handleFormData}
+          onChange={handleChange}
         >
           <option value="Work">📂 Work</option>
           <option value="Personal">🏠 Personal</option>
@@ -69,8 +86,8 @@ const NoteForm = () => {
           name="description"
           type="text"
           className="w-full p-2 rounded-lg border"
-          value={handleFormData.description}
-          onChange={handleFormData}
+          value={handleChange.description}
+          onChange={handleChange}
         ></textarea>
       </div>
       <button className="w-full bg-purple-500 text-white py-2 rounded-lg cursor-pointer hover: bg-purple-600">
