@@ -1,4 +1,7 @@
 import { useState } from "react";
+import TextInput from "./inputs/TextInput";
+import SelectInput from "./inputs/SelectInput";
+import TextareaInput from "./inputs/TextareaInput";
 
 const NoteForm = ({ notes, setNotes }) => {
   const [formData, setFormData] = useState({
@@ -45,62 +48,42 @@ const NoteForm = ({ notes, setNotes }) => {
       {/* Toggle Form */}
       {isFormVisible && (
         <form className="mb-6" onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <label htmlFor="title" className="bold font-semibold">
-              Title
-            </label>
-            <input
-              name="title"
-              type="text"
-              className="w-full p-2 rounded-lg border"
-              value={formData.title}
-              onChange={handleChange}
-            />
-          </div>
-          <div className="mb-4">
-            <label htmlFor="priority" className="bold font-semibold">
-              Priority
-            </label>
-            <select
-              name="priority"
-              type="text"
-              className="w-full p-2 rounded-lg border"
-              value={formData.priority}
-              onChange={handleChange}
-            >
-              <option value="High">🔴 High</option>
-              <option value="Medium">🟠 Medium</option>
-              <option value="Low">🟢 Low</option>
-            </select>
-          </div>
-          <div className="mb-4">
-            <label htmlFor="category" className="bold font-semibold">
-              Category
-            </label>
-            <select
-              name="category"
-              type="text"
-              className="w-full p-2 rounded-lg border"
-              value={formData.category}
-              onChange={handleChange}
-            >
-              <option value="Work">📂 Work</option>
-              <option value="Personal">🏠 Personal</option>
-              <option value="Ideas">💡 Ideas</option>
-            </select>
-          </div>
-          <div className="mb-4">
-            <label htmlFor="description" className="bold font-semibold">
-              Description
-            </label>
-            <textarea
-              name="description"
-              type="text"
-              className="w-full p-2 rounded-lg border"
-              value={handleChange.description}
-              onChange={handleChange}
-            ></textarea>
-          </div>
+          <TextInput
+            label="Title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+          />
+          <SelectInput
+            label="Priority"
+            name="priority"
+            value={formData.priority}
+            onChange={handleChange}
+            options={[
+              { value: "High", label: "🔴 High" },
+              { value: "Medium", label: "🟠 Medium" },
+              { value: "Low", label: "🟢 Low" },
+            ]}
+          />
+          <SelectInput
+            label="Category"
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            options={[
+              { value: "Work", label: "📂 Work" },
+              { value: "Personal", label: "🏠 Personal" },
+              { value: "Ideas", label: "💡 Ideas" },
+            ]}
+          />
+          <TextareaInput
+            label="Description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            required
+          />
           <button className="w-full bg-purple-500 text-white py-2 rounded-lg cursor-pointer hover: bg-purple-600">
             Add Note
           </button>

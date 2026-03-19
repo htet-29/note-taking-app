@@ -1,0 +1,21 @@
+const SelectInput = ({ label, name, value, onChange, options }) => {
+  return (
+    <div className="mb-4">
+      <label htmlFor={name} className="bold font-semibold">
+        {label}
+      </label>
+      <select
+        name={name}
+        className="w-full p-2 rounded-lg border"
+        value={value}
+        onChange={onChange}
+      >
+        {options.map((option) => (
+          <option value={option.value}>{option.label}</option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+export default SelectInput;
