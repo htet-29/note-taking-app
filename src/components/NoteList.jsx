@@ -1,9 +1,12 @@
 import Note from "./Note";
 
 const NoteList = ({ notes, deleteNote }) => {
+  console.log(notes.length);
   if (notes.length === 0) {
+    console.log(notes.length);
     return <p className="text-center text-gray-500">No Notes Yet</p>;
   }
+
   return (
     <div className="space-y-4">
       {notes.map((note) => (
